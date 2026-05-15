@@ -3,6 +3,9 @@ name: Download Ollama
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   download:
     runs-on: ubuntu-latest
@@ -22,3 +25,5 @@ jobs:
           git add ollama_part_*
           git commit -m "Add ollama parts"
           git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
