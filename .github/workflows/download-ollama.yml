@@ -1,0 +1,24 @@
+name: Download Ollama
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Ollama
+        run: |
+          wget https://github.com/ollama/ollama/releases/download/v0.30.0-rc17/ollama-linux-amd64.tar.zst
+          split -b 90M ollama-linux-amd64.tar.zst ollama_part_
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add ollama_part_*
+          git commit -m "Add ollama parts"
+          git push
